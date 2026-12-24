@@ -15,6 +15,7 @@ Bu klasör, aracın bir web adresinden açılan sürümüdür. Editörler adresi
 | `manifest.webmanifest`, `icon-*.png`, `icon.svg`, `apple-touch-icon.png` | "Uygulama olarak yükle" için ad ve simgeler |
 | `TJSDS_PDF.bas` | Windows Word makrosu (sayfadan da indirilebilir) |
 | `.nojekyll` | GitHub Pages'in dosyaları işlememesi için (gizli dosya; yüklenmese de sorun olmaz) |
+| `LISANSLAR.txt` | Sayfaya gömülü yazı tiplerinin lisansı |
 | `README.md` | Bu dosya |
 
 Sunucu tarafında hiçbir program çalışmaz; HTTPS veren her statik barındırma yeterlidir. "Uygulama olarak yükle" ve çevrimdışı çalışma yalnızca HTTPS adreslerinde vardır.
@@ -58,4 +59,4 @@ Dergi bilgileri (e-ISSN, yayıncı, dergi adı) `index.html` dosyasının sonund
 
 ## Lisanslar
 
-Araçta kullanılan kütüphaneler: pdf-lib 1.17.1 (MIT, © 2019 Andrew Dillon), JSZip 3.10.1 (MIT, © 2009-2016 Stuart Knightley ve katkıda bulunanlar), pako (MIT, © 2014-2017 Vitaly Puzrin, Andrei Tuputcyn). MIT lisans metni `index.html` dosyasının başındaki açıklama bloğunda yer alır.
+Araçta kullanılan kütüphaneler: pdf-lib 1.17.1 (MIT, © 2019 Andrew Dillon), JSZip 3.10.1 (MIT, © 2009-2016 Stuart Knightley ve katkıda bulunanlar), pako (MIT, © 2014-2017 Vitaly Puzrin, Andrei Tuputcyn). MIT lisans metni `index.html` dosyasının başındaki açıklama bloğunda yer alır. Sayfaya gömülü yazı tipleri Source Sans 3 ve Source Serif 4 (© Adobe) SIL Open Font License 1.1 ile dağıtılır; metni `LISANSLAR.txt` dosyasındadır.
