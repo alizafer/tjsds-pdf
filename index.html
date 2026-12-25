@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: blob: 'self'; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="1.3">
+<meta name="version" content="1.4">
 <title>TJSDS · Word → PDF yayım aracı</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#15302e" media="(prefers-color-scheme: dark)">
 <meta name="description" content="TJSDS Word → PDF yayım aracı: özgün görseller, yer imleri, üst veriler, bağlantılar ve denetim raporu. Dosyalar bilgisayardan çıkmaz.">
 <!--
-  TJSDS Word → PDF yayım aracı, sürüm 1.3 (2026-12-24)
+  TJSDS Word → PDF yayım aracı, sürüm 1.4 (2026-12-25)
   Turkish Journal of Statistics and Data Science
   Sayfa, kullanıcının dosyalarını hiçbir yere göndermez: yukarıdaki içerik güvenliği kuralı (connect-src 'none', form-action 'none')
   sayfanın ağa veri göndermesini tarayıcı düzeyinde kapatır. Tek dosya olarak da, web adresinden de çalışır.
@@ -144,7 +144,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:20px 16px}
 <body>
 <header class="mast">
   <div class="wrap">
-    <div class="row"><span class="jn">Turkish Journal of Statistics and Data Science</span><span>Editör ve mizanpaj ekibi için · sürüm 1.3</span></div>
+    <div class="row"><span class="jn">Turkish Journal of Statistics and Data Science</span><span>Editör ve mizanpaj ekibi için · sürüm 1.4</span></div>
     <h1>Word → PDF yayım aracı</h1>
     <p>Word'ün oluşturduğu PDF'i tamamlar: yer imleri, üst veriler, bağlantılar ve kalite denetimi.</p>
     <div class="hdr-r"><div class="priv" title="Sayfa web adresinden açılsa da dosyaları hiçbir sunucuya göndermez; işlem tarayıcınızın içinde yapılır.">Dosyalar bilgisayarınızdan çıkmaz</div><button id="install-app" class="install" type="button" hidden>⬇ Uygulama olarak yükle</button></div>
@@ -172,7 +172,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:20px 16px}
     </div>
     <div class="opts">
       <label><input type="checkbox" id="opt-restoreImages"> <span>Word'ün küçülttüğü görsellerin yerine <b>özgün görselleri</b> koy</span></label>
-      <label><input type="checkbox" id="opt-autoRefs"> <span>Metindeki <b>Tablo n / Şekil n / Denklem (n)</b> atıflarını ilgili yere bağla</span></label>
+      <label><input type="checkbox" id="opt-autoRefs"> <span>Metindeki <b>Tablo / Şekil / Denklem / Bölüm / Ek</b> atıflarını (Table, Figure, Equation, Section, Appendix; ek tablolar A.1 gibi) ilgili yere bağla</span></label>
       <label><input type="checkbox" id="opt-plainUrls"> <span>Düz metindeki <b>URL ve DOI</b> adreslerini bağlantıya çevir</span></label>
       <label><input type="checkbox" id="opt-abstractBookmarks"> <span><b>Öz / Abstract</b> için de yer imi ekle</span></label>
       <label><input type="checkbox" id="opt-tagLinks"> <span>Eklenen bağlantıları erişilebilirlik etiketlerine işle</span></label>
@@ -264,14 +264,14 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:20px 16px}
         <li><b>Word ve PDF metni eşlenir.</b> .docx'teki metin PDF'teki gliflerle harf harf eşlenir. Böylece her başlığın, atfın ve adresin PDF'teki yeri bulunur.</li>
         <li><b>Yer imleri:</b> Anahat düzeyi tanımlı başlıklar, Öz/Abstract ve şablonun arka bölümleri (Yazar katkı oranı … Kaynaklar) hiyerarşik yer imi olur. Word'ün kendi yer imleri tam ise korunur. PDF, yer imi paneli açık olarak açılır.</li>
         <li><b>Üst veriler:</b> Başlık (TR ve EN), yazarlar, künye, anahtar kelimeler, DOI, cilt, makale no, lisans, ISSN ve yayıncı hem PDF bilgi sözlüğüne hem XMP'ye (Dublin Core, PRISM, XMP Rights, NISO ALI/JAV) yazılır.</li>
-        <li><b>Bağlantılar:</b> Word'deki köprüler (e-posta, ORCID, DOI, lisans, görsel bağlantıları ve REF \h çapraz başvuruları) PDF'te aranır. Hedefi doğrulanır, eksikse eklenir. İsteğe bağlı olarak metindeki tablo/şekil/denklem atıfları ve düz URL/DOI adresleri de bağlanır.</li>
+        <li><b>Bağlantılar:</b> Word'deki köprüler (e-posta, ORCID, DOI, lisans, görsel bağlantıları ve REF \h çapraz başvuruları) PDF'te aranır. Hedefi doğrulanır, eksikse eklenir. İsteğe bağlı olarak metindeki tablo/şekil/denklem/bölüm/ek atıfları (ek tablo ve şekiller dahil: Tablo A.1, Table A1) ve düz URL/DOI adresleri de bağlanır.</li>
         <li><b>Denetim:</b> Her görselin Word'deki ve PDF'teki çözünürlüğü (dpi), kodlaması ve piksel düzeyinde aynı olup olmadığı; gömülmeyen yazı tipleri; yer imi, bağlantı ve sayfa sayıları; belgede kalmış doldurulmamış şablon metni raporlanır.</li>
         <li><b>Zenodo bilgileri:</b> Raporun sonunda Zenodo yükleme formunun alanları formdaki sırayla ve kopyalanmaya hazır olarak verilir: başlık ve çeviri başlık, yazarlar (soyadı, adı, ORCID, kurum), öz ve diğer dildeki öz, lisans, anahtar kelimeler, dil, gönderim/kabul tarihleri, yayıncı, ISSN, cilt, makale no ve kaynaklar. Türkçe ve İngilizce makalelerde ana dil makaleden belirlenir. DOI Zenodo'da ayrılmışsa ilgili taslağın bağlantısı da verilir.</li>
       </ol>
       <p class="okbox small">Gizlilik: Sayfa web adresinden açılsa da dosyaları sunucuya göndermez; içerik güvenliği kuralı (CSP) sayfanın ağa veri göndermesini tarayıcı düzeyinde engeller. Dosyalar yalnızca bilgisayarınızın belleğinde işlenir. Araç tek HTML dosyası olarak da çalışır (çift tıklayıp açılabilir).</p>
       <h3>Uygulama olarak yükleme</h3>
       <p class="small">Sayfayı web adresinden açtığınızda Chrome ya da Edge'de başlıktaki <b>⬇ Uygulama olarak yükle</b> düğmesi (ya da adres çubuğunun sağındaki yükleme simgesi) aracı masaüstüne kurar: Başlat menüsünde ve görev çubuğunda kendi penceresiyle açılır, internet olmadan da çalışır. Yeni sürüm yayımlandığında internete bağlıyken açılışta kendiliğinden güncellenir. Mac'te Safari'de <b>Dosya › Dock'a Ekle</b> aynı işi görür.</p>
-      <p class="mute small">Sürüm 1.3 · 2026-12-24 · İçerdiği açık kaynak kütüphaneler: pdf-lib 1.17.1 (MIT), JSZip 3.10.1 (MIT), pako (MIT). Önerilen tarayıcılar: güncel Edge, Chrome, Firefox ya da Safari.</p>
+      <p class="mute small">Sürüm 1.4 · 2026-12-25 · İçerdiği açık kaynak kütüphaneler: pdf-lib 1.17.1 (MIT), JSZip 3.10.1 (MIT), pako (MIT). Önerilen tarayıcılar: güncel Edge, Chrome, Firefox ya da Safari.</p>
     </div>
   </section>
 </main>
@@ -1303,12 +1303,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
 
   const KIND_WORDS = {
-    table: ['tablo', 'table', 'çizelge'],
-    figure: ['şekil', 'figure', 'fig', 'grafik', 'resim'],
-    equation: ['denklem', 'eşitlik', 'equation', 'eq', 'formül'],
+    table: ['tablo', 'tablolar', 'table', 'tables', 'tab', 'çizelge', 'çizelgeler'],
+    figure: ['şekil', 'şekiller', 'figure', 'figures', 'fig', 'figs', 'grafik', 'resim'],
+    equation: ['denklem', 'denklemler', 'eşitlik', 'eşitlikler', 'equation', 'equations', 'eq', 'eqs', 'formül'],
+    section: ['bölüm', 'bölümler', 'alt bölüm', 'kısım', 'section', 'sections', 'sect', 'sec', 'subsection'],
+    appendix: ['ek', 'ekler', 'appendix', 'appendices', 'app'],
   };
-  function kindOfWord(w) { const x = T.trLower(w).replace(/\.$/, ''); for (const k in KIND_WORDS) if (KIND_WORDS[k].includes(x)) return k; return null; }
+  function kindOfWord(w) { const x = T.trLower(T.collapse(w)).replace(/\.$/, ''); for (const k in KIND_WORDS) if (KIND_WORDS[k].includes(x)) return k; return null; }
   T.kindOfWord = kindOfWord;
+  // Atıf numarası: 3, 2.1, A1, A.1, A-1 (ek tablo/şekil/denklem), Ek A
+  const NUM_SRC = '[A-Z](?:[.\\-]?\\s?\\d+(?:\\.\\d+)*)?(?![\\p{L}\\p{N}])|\\d+(?:\\.\\d+)*';
+  function numKey(n) { return String(n).trim().replace(/[.\s]+$/, '').replace(/^([A-Z])[.\-\s]+(?=\d)/, '$1'); }
+  T.numKey = numKey;
 
   const ABSTRACT_LABELS = ['öz', 'özet', 'abstract', 'genişletilmiş özet', 'extended abstract'];
   // Şablonun tanıdığı arka bölüm başlıkları (anahat düzeyi olmasa da yer imine eklenir)
@@ -1484,22 +1490,31 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const app = await readXml('docProps/app.xml');
     if (app) { const pg = desc(app.documentElement, 'ep', 'Pages')[0] || app.getElementsByTagName('Pages')[0]; if (pg) appPages = parseInt(pg.textContent, 10); }
 
-    // ---------- tablo/şekil/denklem başlıkları (atıf hedefleri) ----------
+    // ---------- tablo/şekil/denklem başlıkları, bölüm ve ek başlıkları (atıf hedefleri) ----------
     const captions = [];
+    const hasCap = (kind, num) => captions.some((x) => x.kind === kind && x.key === numKey(num));
+    const addCap = (c) => { c.key = numKey(c.num); if (!hasCap(c.kind, c.num)) captions.push(c); };
     for (const f of B.fields) {
       if (!f.parsed || f.parsed.code !== 'SEQ' || f.para == null) continue;
       const p = B.paras[f.para]; const label = T.collapse(B.text.slice(p.start, f.resStart));
-      const num = T.collapse(B.text.slice(f.resStart, f.resEnd));
+      let num = T.collapse(B.text.slice(f.resStart, f.resEnd));
       const kind = kindOfWord(f.parsed.seq) || kindOfWord(label.split(/\s+/).pop() || '');
-      if (kind && /^\d+$/.test(num)) captions.push({ kind, num, para: p.i, start: p.start, end: p.end, label: T.collapse(p.text).slice(0, 90), viaSeq: true, eqNumberCell: kind === 'equation' && p.inTable && !p.hasMath });
+      if (!kind || !/^\d+$/.test(num)) continue;
+      // "Tablo A.{SEQ}" ya da "Tablo {STYLEREF}.{SEQ}": ek harfi ya da bölüm numarası önek olur
+      const pre = /(?:^|[\s\u00a0])([A-Z]|\d+(?:\.\d+)*)[.\-–]?\s*$/.exec(label.replace(/^\S+\s*$/, ''));
+      if (pre && !kindOfWord(pre[1])) num = /^[A-Z]$/.test(pre[1]) ? pre[1] + num : pre[1] + '.' + num;
+      addCap({ kind, num, para: p.i, start: p.start, end: p.end, label: T.collapse(p.text).slice(0, 90), viaSeq: true, eqNumberCell: kind === 'equation' && p.inTable && !p.hasMath });
     }
-    // SEQ yoksa düz metin başlıkları ("Tablo 3." ile başlayan, tablodan hemen önce/sonra gelen)
+    // SEQ yoksa düz metin başlıkları ("Tablo 3.", "Tablo A.1.", "Table A1:" ile başlayan)
+    const CAP_RX = new RegExp('^(Tablo|Table|Şekil|Figure|Fig\\.|Çizelge)[\\s\\u00a0]+(' + NUM_SRC + ')[\\s\\u00a0]*[.:–\\-\\t]', 'iu');
     for (const p of B.paras) {
       if (captions.some((c) => c.para === p.i)) continue;
-      const m = /^(Tablo|Table|Şekil|Figure|Fig\.)\s+(\d+)[.:]/i.exec(T.collapse(p.text));
-      if (m && !p.inTable && p.text.length < 600) captions.push({ kind: kindOfWord(m[1]), num: m[2], para: p.i, start: p.start, end: p.end, label: T.collapse(p.text).slice(0, 90) });
+      const m = CAP_RX.exec(p.text.replace(/^\s+/, ''));
+      if (m && !p.inTable && p.text.length < 600) addCap({ kind: kindOfWord(m[1]), num: m[2], para: p.i, start: p.start, end: p.end, label: T.collapse(p.text).slice(0, 90) });
     }
-    // denklem numaraları: iki hücreli denklem tablosu ya da paragraf sonundaki (n)
+    // denklem numaraları: iki hücreli denklem tablosu ya da paragraf sonundaki (n), (A.1), (2.3)
+    const EQN_CELL = new RegExp('^\\(\\s*(' + NUM_SRC + ')\\s*\\)$', 'u');
+    const EQN_END = new RegExp('\\(\\s*(' + NUM_SRC + ')\\s*\\)\\s*$', 'u');
     for (const t of B.tables) {
       for (const row of t.rows) {
         const mathCell = row.find((c) => c.paras.some((p) => p.hasMath));
@@ -1507,10 +1522,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         for (const c of row) {
           if (c === mathCell) continue;
           for (const p of c.paras) {
-            const m = /^\(\s*(\d+)\s*\)$/.exec(T.collapse(p.text));
-            if (m && !captions.some((x) => x.kind === 'equation' && x.num === m[1])) {
+            const m = EQN_CELL.exec(T.collapse(p.text));
+            if (m && !hasCap('equation', m[1])) {
               const mp = mathCell.paras.find((q) => q.hasMath);
-              captions.push({ kind: 'equation', num: m[1], para: p.i, start: Math.min(mp.start, p.start), end: Math.max(p.end, mp.end), label: '(' + m[1] + ')', mathPara: mp.i, targetStart: mp.start, targetEnd: p.end });
+              addCap({ kind: 'equation', num: m[1], para: p.i, start: Math.min(mp.start, p.start), end: Math.max(p.end, mp.end), label: '(' + m[1] + ')', mathPara: mp.i, targetStart: mp.start, targetEnd: p.end });
             }
           }
         }
@@ -1518,8 +1533,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     for (const p of B.paras) {
       if (!p.hasMath || p.inTable) continue;
-      const m = /\(\s*(\d+)\s*\)\s*$/.exec(p.text);
-      if (m && !captions.some((x) => x.kind === 'equation' && x.num === m[1])) captions.push({ kind: 'equation', num: m[1], para: p.i, start: p.start, end: p.end, label: '(' + m[1] + ')' });
+      const m = EQN_END.exec(p.text);
+      if (m) addCap({ kind: 'equation', num: m[1], para: p.i, start: p.start, end: p.end, label: '(' + m[1] + ')' });
     }
     for (const c of captions) if (c.viaSeq && c.kind === 'equation') {
       // SEQ'li denklem numarası hücresi ise hedef denklemin tamamı
@@ -1530,38 +1545,76 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     for (const c of captions) if (c.kind === 'figure') {
       for (let k = c.para - 1; k >= Math.max(0, c.para - 3); k--) { const p = B.paras[k]; if (p.hasDrawing) { c.figurePara = p.i; c.figureItems = ctxBase.items.filter((it) => it.story === 'body' && it.paraIndex === p.i).map((it) => it.id); break; } if (T.collapse(p.text)) break; }
     }
+    // bölüm başlıkları ("2.", "2.1.", "A.1." ile başlayan) ve ek başlıkları ("Ek A.", "Appendix B:")
+    const HEAD_NUM = /^((?:[A-Z]\.)?\d+(?:\.\d+)*)\.?[\s\u00a0\t]+\S/;
+    const APP_RX = /^(Ek|Appendix)[\s\u00a0]+([A-Z])(?![\p{L}\p{N}])/u;
+    const counters = [];
+    for (const h of headings) {
+      if (h.source === 'abstract' || h.extra) continue;
+      const p = B.paras[h.para]; const t = T.collapse(h.text);
+      const am = APP_RX.exec(t);
+      if (am) { addCap({ kind: 'appendix', num: am[2], para: h.para, start: h.start, end: h.end, label: t.slice(0, 90) }); continue; }
+      const m = HEAD_NUM.exec(t);
+      if (m) { addCap({ kind: 'section', num: m[1], para: h.para, start: h.start, end: h.end, label: t.slice(0, 90) }); continue; }
+      // Word'ün otomatik numaralı başlıkları (numara metinde yok)
+      if (p && p.numbered && h.level != null && h.level < 6) {
+        counters.length = h.level + 1; counters[h.level] = (counters[h.level] || 0) + 1;
+        for (let k = 0; k < h.level; k++) if (!counters[k]) counters[k] = 1;
+        addCap({ kind: 'section', num: counters.slice(0, h.level + 1).join('.'), para: h.para, start: h.start, end: h.end, label: t.slice(0, 90), autoNumber: true });
+      }
+    }
+    // anahat düzeyi olmayan ek alt başlıkları (Türkçe şablondaki "Ek A." biçemi)
+    for (const p of B.paras) {
+      if (p.inTable || p.text.length > 250 || p.outline <= 8 && headings.some((h) => h.para === p.i)) continue;
+      const am = APP_RX.exec(T.collapse(p.text.replace(/\t/g, ' ')));
+      if (am && /^(Ek|Appendix)[\s\u00a0]+[A-Z][.:\t–\-\s]/u.test(T.collapse(p.text.replace(/\t/g, ' ')) + ' ')) addCap({ kind: 'appendix', num: am[2], para: p.i, start: p.start, end: p.end, label: T.collapse(p.text.replace(/\t/g, ' ')).slice(0, 90) });
+    }
 
-    // ---------- metindeki atıflar (Tablo 3, Şekil 2, Denklem (4)) ----------
+    // ---------- metindeki atıflar (Tablo 3, Şekil A.1, Denklem (4), Bölüm 2.1, Section 3, Ek A) ----------
     const linkRanges = links.filter((l) => l.story === 'body' && l.end > l.start);
     const fieldRanges = B.fields.filter((f) => f.parsed && ['REF', 'HYPERLINK', 'PAGEREF', 'NOTEREF', 'SEQ'].includes(f.parsed.code)).map((f) => ({ start: f.resStart, end: f.resEnd }));
     const busy = (a, b) => linkRanges.some((l) => a < l.end && b > l.start) || fieldRanges.some((l) => a < l.end && b > l.start && l.end > l.start);
-    const captionParas = new Set(captions.map((c) => c.para));
+    const captionParas = new Set(captions.filter((c) => c.kind !== 'section' && c.kind !== 'appendix').map((c) => c.para));
     // Kaynaklar bölümündeki (başka çalışmalara ait) "Table 3" gibi ifadeler bağlanmaz
     const refHead = headings.find((h) => ['kaynaklar', 'kaynakça', 'references', 'bibliography'].includes(labelKey(h.text)));
     const refStart = refHead ? refHead.start : Infinity;
     const autoRefs = [];
-    const RX = /(?<![\p{L}\p{N}])(Tablo|Şekil|Denklem|Eşitlik|Table|Figure|Fig\.|Equation|Eq\.|Eqs\.)(?:[\s\u00a0]+|(?<=\.))(\(?)(\d+)(\)?)/giu;
-    const CONT = /^((?:[\s\u00a0]*(?:,|ve|and|ile|–|-|&)[\s\u00a0]*)(\(?)(\d+)(\)?))/iu;
+    const W = '(\\(?)(' + NUM_SRC + ')(\\)?)';
+    const RX = new RegExp('(?<![\\p{L}\\p{N}])(Tablolar|Tablo|Tables|Table|Tab\\.|Çizelgeler|Çizelge|Şekiller|Şekil|Figures|Figure|Figs\\.|Fig\\.|Denklemler|Denklem|Eşitlikler|Eşitlik|Equations|Equation|Eqs\\.|Eq\\.|Bölümler|Bölüm|Alt bölüm|Sections|Section|Subsection|Sect\\.|Sec\\.|Ekler|Ek|Appendices|Appendix|App\\.)(?:[\\s\\u00a0]+|(?<=\\.))' + W, 'giu');
+    const CONT = new RegExp('^((?:[\\s\\u00a0]*(?:,|ve|and|ile|ya da|veya|or|–|—|-|&|to)[\\s\\u00a0]*)' + W + ')', 'iu');
+    // "(3) numaralı denklem", "(2) nolu eşitlik", "3. bölüm", "2.1. bölümde"
+    const RX_NUMBERED = new RegExp('(?<![\\p{L}\\p{N}(])\\((' + NUM_SRC + ')\\)[\\s\\u00a0]+(?:numaralı|nolu|no[\'’]?lu|no\\.?lu)[\\s\\u00a0]+(denklem|eşitlik|formül)', 'giu');
+    const RX_NTH = /(?<![\p{L}\p{N}.])(\d+(?:\.\d+)*)\.[\s\u00a0]+(bölüm|alt bölüm|kısım)/giu;
+    const push = (kind, num, a, b, text, p, continued) => { if (b > a && !busy(a, b) && !autoRefs.some((x) => a < x.end && b > x.start)) autoRefs.push({ kind, num, key: numKey(num), start: a, end: b, text, para: p.i, continued: !!continued }); };
     for (const p of B.paras) {
       if (captionParas.has(p.i) || p.outline <= 8 || p.start >= refStart) continue;
+      if (headings.some((h) => h.para === p.i)) continue;
       const s = B.text.slice(p.start, p.end);
       let m; RX.lastIndex = 0;
       while ((m = RX.exec(s))) {
         const kind = kindOfWord(m[1]); if (!kind) continue;
-        const open = m[2], close = m[4];
+        const open = m[2], numRaw = m[3], close = m[4];
+        // "Ek" yalnız büyük harfle ve tek harfli eklerde ("Ek A"); bölüm atfında harf yok
+        if (kind === 'appendix' && !/^[A-Z]/.test(numRaw)) continue;
+        if (kind !== 'appendix' && /^[A-Z]$/.test(numRaw)) continue; // "Table I" gibi Roma rakamları ve harfler bağlanmaz
+        if (kind === 'appendix' && /^ek$/i.test(m[1]) && m[1][0] !== 'E') continue;
         let len = m[0].length; if (!open && close) len -= 1; // "Tablo 2)" → kapanış parantezi atfa dahil değil
-        const a = p.start + m.index, b = a + len;
-        if (!busy(a, b)) autoRefs.push({ kind, num: m[3], start: a, end: b, text: s.slice(m.index, m.index + len), para: p.i });
-        // "Tablo 3 ve 4", "Denklem (2) ve (3)"
+        const a = p.start + m.index;
+        push(kind, numRaw, a, a + len, s.slice(m.index, m.index + len), p);
+        // "Tablo 3 ve 4", "Denklem (2) ve (3)", "Tables A.1 and A.2", "Sections 2 and 3"
         let rest = s.slice(m.index + m[0].length); let off = m.index + m[0].length; let c;
         while ((c = CONT.exec(rest))) {
           const lead = c[1].length - (c[2] + c[3] + c[4]).length;
           const trim = !c[2] && c[4] ? 1 : 0;
           const a2 = p.start + off + lead, b2 = p.start + off + c[1].length - trim;
-          if (!busy(a2, b2)) autoRefs.push({ kind, num: c[3], start: a2, end: b2, text: s.slice(off + lead, off + c[1].length - trim), para: p.i, continued: true });
+          if (kind === 'appendix' ? /^[A-Z]/.test(c[3]) : !/^[A-Z]$/.test(c[3])) push(kind, c[3], a2, b2, s.slice(off + lead, off + c[1].length - trim), p, true);
           off += c[1].length; rest = rest.slice(c[1].length);
         }
       }
+      RX_NUMBERED.lastIndex = 0;
+      while ((m = RX_NUMBERED.exec(s))) { const a = p.start + m.index; push('equation', m[1], a, a + m[0].length, m[0], p); }
+      RX_NTH.lastIndex = 0;
+      while ((m = RX_NTH.exec(s))) { const a = p.start + m.index; push('section', m[1], a, a + m[0].length, m[0], p); }
     }
 
     // ---------- düz metindeki URL ve DOI adresleri ----------
@@ -2475,7 +2528,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const glyphToOff = new Int32Array(R.glyphs.length).fill(-1);
     let ok = 0;
     for (let i = 0; i < m.length; i++) if (m[i] >= 0) { ok++; const o = D.map[i], g = P.map[m[i]]; if (offToGlyph[o] < 0) offToGlyph[o] = g; if (glyphToOff[g] < 0) glyphToOff[g] = o; }
-    return { D, P, m, offToGlyph, glyphToOff, ratio: D.s.length ? ok / D.s.length : 0 };
+    return { D, P, m, offToGlyph, glyphToOff, docText: story.text, ratio: D.s.length ? ok / D.s.length : 0 };
   }
 
   // ---------- konum bulma ----------
@@ -2739,15 +2792,65 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
 
   // ---------- yer imleri ----------
+  // PDF satırları (başlık yedek araması için)
+  function pdfLines(R) {
+    if (R._lines) return R._lines;
+    const lines = []; let cur = null;
+    for (let g = 0; g < R.glyphs.length; g++) {
+      const G = R.glyphs[g];
+      if (cur && sameLine(cur.last, G)) { cur.g1 = g; cur.last = G; cur.text += G.u; continue; }
+      cur = { g0: g, g1: g, p: G.p, last: G, text: G.u }; lines.push(cur);
+    }
+    for (const l of lines) l.norm = T.normText(l.text);
+    R._lines = lines; return lines;
+  }
+  // Metin eşlemesi bir başlığı kaçırdıysa: önceki ve sonraki bulunan başlık arasında metni başlığa eşit satırı ara
+  function findHeadingLine(R, A, h, gFrom, gTo) {
+    const strip = (x) => x.replace(/^\d+/, ''); // normalleştirilmiş metinde "2.1." → "21": baştaki numara
+    const want = T.normText(h.text); if (strip(want).length < 3) return null;
+    const lines = pdfLines(R); const hits = [];
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i]; if (l.g0 <= gFrom || l.g0 >= gTo || !l.norm) continue;
+      let s = l.norm; let k = i; let g1 = l.g1;
+      // birkaç satıra bölünmüş uzun başlıklar
+      while (s.length < want.length && want.startsWith(strip(s)) && k + 1 < lines.length && k - i < 3 && lines[k + 1].p === l.p) { k++; s += lines[k].norm; g1 = lines[k].g1; }
+      if (s === want || strip(s) === want || strip(s) === strip(want)) hits.push({ l, g1, free: A.glyphToOff[l.g0] < 0 });
+    }
+    if (!hits.length) return null;
+    const best = hits.find((x) => x.free) || hits[0];
+    let top = -Infinity; for (let g = best.l.g0; g <= best.g1; g++) { const G = R.glyphs[g]; if (G.p === best.l.p) top = Math.max(top, glyphBox(G)[3]); }
+    return { page: best.l.p, top, glyph: best.l.g0, fallback: true };
+  }
+  // Başlığın metin eşlemesiyle bulunan konumu, eşleşen harf oranı yeterliyse
+  function headingPos(A, R, h) {
+    const n = T.normText(h.text).length; let ok = 0;
+    for (let o = h.start; o < h.end; o++) if (A.offToGlyph[o] >= 0 && T.normText(D_text(A, o))) ok++;
+    const pos = topOfRange(A, R, h.start, h.end);
+    if (!pos) return null;
+    return n && ok / n < 0.5 ? { ...pos, weak: true } : pos;
+  }
+  const D_text = (A, o) => A.docText ? A.docText[o] : 'x';
+
   function planOutline(D, R, A) {
     const heads = D.headings; const items = []; const notFound = [];
     const wordOl = R.outline; let wi = 0;
     const strip = (s) => T.normText(String(s).replace(/^\s*((\d+|[IVXLC]+|[A-Z])[.)]\s*)+/, ''));
-    for (const h of heads) {
+    // önce metin eşlemesiyle konumlar; bulunamayan ya da zayıf olanlar komşu başlıklar arasında satır olarak aranır
+    const posList = heads.map((h) => headingPos(A, R, h));
+    for (let i = 0; i < heads.length; i++) {
+      if (posList[i] && !posList[i].weak) continue;
+      let gFrom = -1, gTo = R.glyphs.length;
+      for (let k = i - 1; k >= 0; k--) if (posList[k] && !posList[k].weak) { gFrom = posList[k].glyph; break; }
+      for (let k = i + 1; k < heads.length; k++) if (posList[k] && !posList[k].weak) { gTo = posList[k].glyph; break; }
+      const f = findHeadingLine(R, A, heads[i], gFrom, gTo);
+      if (f) posList[i] = f; else if (posList[i] && posList[i].weak) posList[i] = { ...posList[i], weak: false };
+    }
+    for (let hi = 0; hi < heads.length; hi++) {
+      const h = heads[hi];
       // Word'ün yer imlerinde aynı başlık var mı (sırayla)?
       let w = null;
       for (let k = wi; k < wordOl.length; k++) { const t = wordOl[k].title; if (T.normText(t) === T.normText(h.text) || strip(t) === strip(h.text)) { w = wordOl[k]; wi = k + 1; break; } }
-      const pos = topOfRange(A, R, h.start, h.end);
+      const pos = posList[hi];
       let title = h.text, page = null, top = null, src = '';
       if (w && w.dest) { page = w.dest.page; top = w.dest.top; title = w.title || h.text; src = 'Word'; }
       if (pos && (page == null || page !== pos.page)) { if (page == null) { page = pos.page; top = pos.top + 2; src = 'metin eşleme'; } }
@@ -2757,6 +2860,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const ph = R.pages[page];
       if (top == null || !isFinite(top)) top = ph.y0 + ph.height;
       top = Math.min(top, ph.y0 + ph.height);
+      if (pos && pos.fallback && src === 'metin eşleme') src = 'satır araması';
       items.push({ level: h.level, title: T.collapse(title), page, top, src, extra: !!h.extra, heading: h });
     }
     // Word'ün yer imleri zaten aynıysa olduğu gibi bırak
@@ -2954,7 +3058,7 @@ ${' '.repeat(100).concat('\n').repeat(20)}<?xpacket end="w"?>`.replace(/\n\s*\n/
     return { ref, tagged };
   }
 
-  const KIND_TR = { table: 'Tablo', figure: 'Şekil', equation: 'Denklem' };
+  const KIND_TR = { table: 'Tablo', figure: 'Şekil', equation: 'Denklem', section: 'Bölüm', appendix: 'Ek' };
 
   function planLinks(D, R, A, imgAudit, opts) {
     const B = D.stories.body;
@@ -2968,7 +3072,11 @@ ${' '.repeat(100).concat('\n').repeat(20)}<?xpacket end="w"?>`.replace(/\n\s*\n/
 
     // hedef bulucular
     const captionTarget = (kind, num) => {
-      const c = D.captions.find((x) => x.kind === kind && String(x.num) === String(num));
+      const key = T.numKey(num);
+      let c = D.captions.find((x) => x.kind === kind && (x.key || T.numKey(x.num)) === key);
+      // "Ek A.2" → A.2 alt başlığı yoksa Ek A; "Section A.1" → ekteki A.1 alt başlığı
+      if (!c && kind === 'appendix') c = D.captions.find((x) => x.kind === 'section' && (x.key || T.numKey(x.num)) === key) || D.captions.find((x) => x.kind === 'appendix' && x.key === key.charAt(0));
+      if (!c && kind === 'section' && /^[A-Z]/.test(key)) c = D.captions.find((x) => x.kind === 'appendix' && x.key === key.charAt(0));
       if (!c) return null;
       if (kind === 'figure' && c.figureItems && c.figureItems.length) {
         for (const id of c.figureItems) { const im = imgAudit.itemMatch.get(id); if (im) { const it = D.items.find((x) => x.id === id); const pl = im.placements.find((p) => it && p.page === it.pdfPage) || im.placements[0]; if (pl) return { page: pl.page, top: pl.bbox[3] + 4, label: c.label }; } }
@@ -3045,7 +3153,7 @@ ${' '.repeat(100).concat('\n').repeat(20)}<?xpacket end="w"?>`.replace(/\n\s*\n/
         rec.pdfLink = l;
         continue;
       }
-      if (!rec.target || (rec.target.uri == null && rec.target.page == null)) { rec.status = c.cat === 'auto-ref' ? 'hedef (başlık/denklem) bulunamadı' : 'hedef bulunamadı'; rec.level = 'warn'; if (c.cat === 'auto-ref') stats.autoNoTarget++; if (isWord) stats.wordMissing++; continue; }
+      if (!rec.target || (rec.target.uri == null && rec.target.page == null)) { rec.status = c.cat === 'auto-ref' ? `hedef bulunamadı (${KIND_TR[c.refKind] || ''} ${c.num})` : 'hedef bulunamadı'; rec.level = 'warn'; if (c.cat === 'auto-ref') stats.autoNoTarget++; if (isWord) stats.wordMissing++; continue; }
       // ekle
       const desc = rec.target.uri ? rec.target.uri : (c.cat === 'auto-ref' ? `${KIND_TR[c.refKind] || ''} ${c.num}`.trim() + '\'e git' : (rec.target.label ? rec.target.label + '\'e git' : 'Belge içi bağlantı'));
       let tagged = 0;
@@ -3435,7 +3543,7 @@ ${' '.repeat(100).concat('\n').repeat(20)}<?xpacket end="w"?>`.replace(/\n\s*\n/
     h.push(`<h2>Bağlantılar</h2>`);
     h.push(`<table class="kv"><tbody>
       <tr><td>Word'deki bağlantılar</td><td>${s.wordTotal} · PDF'te vardı: ${s.wordPresent} · eklendi: ${s.wordAdded} · eksik: ${s.wordMissing}</td></tr>
-      <tr><td>Tablo/şekil/denklem atıfları</td><td>${r.options.autoRefs ? `${s.autoAdded} bağlandı${s.autoPresent ? `, ${s.autoPresent} zaten bağlıydı` : ''}${s.autoNoTarget ? `, ${s.autoNoTarget} atfın hedefi bulunamadı` : ''}` : 'kapalı'}</td></tr>
+      <tr><td>Tablo/şekil/denklem/bölüm/ek atıfları</td><td>${r.options.autoRefs ? `${s.autoAdded} bağlandı${s.autoPresent ? `, ${s.autoPresent} zaten bağlıydı` : ''}${s.autoNoTarget ? `, ${s.autoNoTarget} atfın hedefi bulunamadı` : ''}` : 'kapalı'}</td></tr>
       <tr><td>Düz metindeki URL/DOI</td><td>${r.options.plainUrls ? `${s.urlAdded} bağlandı${s.urlPresent ? `, ${s.urlPresent} zaten bağlıydı` : ''}` : 'kapalı'}</td></tr>
       <tr><td>Hedef doğrulaması</td><td>${s.targetOk} doğru${s.targetBad ? `, ${s.targetBad} farklı` : ''}${r.verify.linksBroken ? `, ${r.verify.linksBroken} kırık` : ''} · PDF'teki toplam bağlantı: ${r.links.origCount} → ${r.verify.links}</td></tr>
       ${s.tagged ? `<tr><td>Erişilebilirlik</td><td>Eklenen bağlantıların ${s.tagged} parçası etiket ağacına /Link olarak işlendi.</td></tr>` : ''}
@@ -3446,7 +3554,7 @@ ${' '.repeat(100).concat('\n').repeat(20)}<?xpacket end="w"?>`.replace(/\n\s*\n/
     const wordRows = plan.filter((p) => p.cand.cat === 'word-external' || p.cand.cat === 'word-internal' || p.cand.cat === 'xref-noh');
     if (wordRows.length) h.push(`<h3>Word'deki bağlantılar</h3>` + head + wordRows.map(row).join('') + `</tbody></table>`);
     const autoRows = plan.filter((p) => p.cand.cat === 'auto-ref');
-    if (autoRows.length) h.push(`<details><summary>Tablo/şekil/denklem atıfları (${autoRows.length})</summary>` + head + autoRows.map(row).join('') + `</tbody></table></details>`);
+    if (autoRows.length) h.push(`<details><summary>Tablo/şekil/denklem/bölüm/ek atıfları (${autoRows.length})</summary>` + head + autoRows.map(row).join('') + `</tbody></table></details>`);
     const urlRows = plan.filter((p) => p.cand.cat === 'plain-url');
     if (urlRows.length) h.push(`<details><summary>Düz metindeki adresler (${urlRows.length})</summary>` + head + urlRows.map(row).join('') + `</tbody></table></details>`);
 
